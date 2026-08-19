@@ -65,13 +65,13 @@ module.exports = function (app, myDataBase) {
         update.status_text = issue.status_text;
       }
 
-      if (issue.open !== undefined) {
-        update.open = issue.open;
+      if (issue.open === "false" || issue.open === false) {
+        update.open = false;
       }
-      if (issue.open === "false") update.open = false;
-      if (issue.open === "true") update.open = true;
-      if (issue.open === false) update.open = false;
-      if (issue.open === true) update.open = true;
+
+      if (issue.open === "true" || issue.open === true) {
+        update.open = true;
+      }
 
       console.log("update list: " + JSON.stringify(update))
       if (Object.keys(update).length === 0) {
@@ -218,13 +218,13 @@ module.exports = function (app, myDataBase) {
         update.status_text = issue.status_text;
       }
 
-      if (issue.open !== undefined) {
-        update.open = issue.open;
+      if (issue.open === "false" || issue.open === false) {
+        update.open = false;
       }
-      if (issue.open === "false") update.open = false;
-      if (issue.open === "true") update.open = true;
-      if (issue.open === false) update.open = false;
-      if (issue.open === true) update.open = true;
+
+      if (issue.open === "true" || issue.open === true) {
+        update.open = true;
+      }
 
       console.log("update list: " + JSON.stringify(update))
       if (Object.keys(update).length === 0) {
@@ -236,7 +236,7 @@ module.exports = function (app, myDataBase) {
       update.updated_on = new Date();
 
       myDataBase.findOneAndUpdate(
-        { _id: new ObjectId(issue._id) },
+        { _id: new ObjectId(issue._id), project: project },
         { 
           $set: update
         },
